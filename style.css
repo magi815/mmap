@@ -485,15 +485,6 @@ html, body {
     background: #fee;
 }
 
-/* Draw mode cursor */
-.draw-mode-active {
-    cursor: crosshair !important;
-}
-
-.draw-mode-active .leaflet-grab {
-    cursor: crosshair !important;
-}
-
 /* Building polygon tooltip */
 .building-tooltip {
     background: rgba(0,0,0,0.75);

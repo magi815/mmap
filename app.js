@@ -263,9 +263,8 @@
         drawMarkers = [];
         btnDraw.classList.add('active');
         drawHint.classList.remove('hidden');
-        document.getElementById('map').classList.add('draw-mode-active');
-        map.dragging.disable();
         map.doubleClickZoom.disable();
+        showToast('지도를 터치하여 건물 꼭짓점을 찍으세요.');
 
         // Close other panels
         infoPanel.classList.add('hidden');
@@ -276,8 +275,6 @@
         isDrawing = false;
         btnDraw.classList.remove('active');
         drawHint.classList.add('hidden');
-        document.getElementById('map').classList.remove('draw-mode-active');
-        map.dragging.enable();
         map.doubleClickZoom.enable();
         clearDrawState();
     }
@@ -555,5 +552,11 @@
     // Initialize
     initMap();
     map.on('click', onMapClick);
+
+    // Prevent click propagation from UI overlays to the map
+    [document.getElementById('controls'), drawHint, buildingListPanel, buildingDialog].forEach(function (el) {
+        if (el) L.DomEvent.disableClickPropagation(el);
+    });
+
     loadBuildingsFromStorage();
 })();
