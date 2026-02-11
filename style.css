@@ -199,6 +199,317 @@ html, body {
     animation: pulse 2s ease-out infinite;
 }
 
+/* Draw mode hint bar */
+#draw-hint {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1100;
+    background: rgba(37, 99, 235, 0.95);
+    color: white;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+#draw-hint.hidden {
+    display: none;
+}
+
+.draw-hint-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.draw-hint-actions button {
+    padding: 6px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+#btn-undo-point {
+    background: rgba(255,255,255,0.2);
+    color: white;
+}
+
+#btn-finish-draw {
+    background: white;
+    color: #2563eb;
+}
+
+#btn-cancel-draw {
+    background: rgba(255,255,255,0.2);
+    color: white;
+}
+
+.draw-hint-actions button:active {
+    opacity: 0.7;
+}
+
+/* Building dialog */
+#building-dialog {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#building-dialog.hidden {
+    display: none;
+}
+
+.dialog-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+}
+
+.dialog-content {
+    position: relative;
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    width: 90%;
+    max-width: 340px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+}
+
+.dialog-content h3 {
+    margin: 0 0 16px;
+    font-size: 18px;
+    color: #1a1a1a;
+}
+
+.dialog-content input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid #ddd;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    margin-bottom: 10px;
+    transition: border-color 0.2s;
+}
+
+.dialog-content input:focus {
+    border-color: #2563eb;
+}
+
+.dialog-colors {
+    display: flex;
+    gap: 8px;
+    margin: 8px 0 16px;
+}
+
+.color-option {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: border-color 0.2s, transform 0.15s;
+}
+
+.color-option:hover {
+    transform: scale(1.15);
+}
+
+.color-option.selected {
+    border-color: #1a1a1a;
+}
+
+.dialog-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.dialog-buttons button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#dialog-cancel {
+    background: #f0f0f0;
+    color: #555;
+}
+
+#dialog-save {
+    background: #2563eb;
+    color: white;
+}
+
+/* Building list panel */
+#building-list-panel {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1200;
+    background: white;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.12);
+    max-height: 60vh;
+    overflow-y: auto;
+    transition: transform 0.3s ease;
+}
+
+#building-list-panel.hidden {
+    transform: translateY(100%);
+    pointer-events: none;
+}
+
+#building-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px 8px;
+    font-weight: 700;
+    font-size: 16px;
+    color: #1a1a1a;
+    border-bottom: 1px solid #f0f0f0;
+    position: sticky;
+    top: 0;
+    background: white;
+}
+
+#building-list-header::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 36px;
+    height: 4px;
+    background: #ddd;
+    border-radius: 2px;
+}
+
+#btn-close-building-list {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #999;
+    cursor: pointer;
+    padding: 0 4px;
+    line-height: 1;
+}
+
+#building-list-body {
+    padding: 8px 16px 24px;
+}
+
+#building-list-empty {
+    text-align: center;
+    color: #aaa;
+    padding: 32px 0;
+    font-size: 14px;
+}
+
+.building-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 8px;
+    border-bottom: 1px solid #f5f5f5;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background 0.15s;
+}
+
+.building-item:hover {
+    background: #f8f8f8;
+}
+
+.building-item:last-child {
+    border-bottom: none;
+}
+
+.building-color-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.building-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.building-item-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.building-item-desc {
+    font-size: 12px;
+    color: #999;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.building-item-delete {
+    background: none;
+    border: none;
+    color: #ccc;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: color 0.15s, background 0.15s;
+}
+
+.building-item-delete:hover {
+    color: #e53e3e;
+    background: #fee;
+}
+
+/* Draw mode cursor */
+.draw-mode-active {
+    cursor: crosshair !important;
+}
+
+.draw-mode-active .leaflet-grab {
+    cursor: crosshair !important;
+}
+
+/* Building polygon tooltip */
+.building-tooltip {
+    background: rgba(0,0,0,0.75);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 500;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.building-tooltip::before {
+    border-top-color: rgba(0,0,0,0.75);
+}
+
 /* Leaflet overrides */
 .leaflet-control-attribution {
     font-size: 10px !important;
