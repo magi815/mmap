@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>지도 앱 - GPS 위치 추적</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div id="map"></div>
+
+    <div id="controls">
+        <button id="btn-locate" title="내 위치">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+                <circle cx="12" cy="12" r="3" fill="currentColor"/>
+                <path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+        </button>
+        <button id="btn-track" title="위치 추적">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="currentColor"/>
+                <circle cx="12" cy="9" r="2.5" fill="white"/>
+            </svg>
+        </button>
+        <button id="btn-zoom-in" title="확대">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+                <path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+        </button>
+        <button id="btn-zoom-out" title="축소">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+                <path d="M6 12h12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+        </button>
+    </div>
+
+    <div id="info-panel" class="hidden">
+        <div id="info-header">
+            <span>위치 정보</span>
+            <button id="btn-close-info">&times;</button>
+        </div>
+        <div id="info-body">
+            <div class="info-row">
+                <span class="info-label">위도</span>
+                <span id="info-lat" class="info-value">-</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">경도</span>
+                <span id="info-lng" class="info-value">-</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">정확도</span>
+                <span id="info-accuracy" class="info-value">-</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">고도</span>
+                <span id="info-altitude" class="info-value">-</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">속도</span>
+                <span id="info-speed" class="info-value">-</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">이동 거리</span>
+                <span id="info-distance" class="info-value">-</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="hidden"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
